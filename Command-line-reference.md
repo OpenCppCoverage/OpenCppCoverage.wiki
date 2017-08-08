@@ -144,7 +144,7 @@ Set the kinds of export type. The format is the export type followed by an optio
 
 Supported values for *export_type_value* are:
 - *html*: The coverage is reported as Html files. This is the default value if this flag is not set.
-- *cobertura*: It creates a xml file compatible with Cobertura plugin for Jenkins. See [here](todo) for more information.
+- *cobertura*: It creates a xml file compatible with Cobertura plugin for Jenkins. See [here](../Jenkins) for more information.
 - *binary*: The coverage report is saved in a binary file. This file can be reloaded with *--input_coverage*.
 
 The *outputPath* is the path where the export will be performed. If it is not specified, a default value will be used:
