@@ -3,12 +3,12 @@
 This section describes what you need to know to use effectively OpenCppCoverage.
 
 More information are also available:
-- [Command line flags](../Command-line-reference)
+- [Command line flags](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Command-line-reference)
 - [Visual Studio Extension](https://github.com/OpenCppCoverage/OpenCppCoveragePlugin)
-- [Jenkins support](../Jenkins)
-- [Roadmap](../Roadmap)
+- [Jenkins support](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Jenkins)
+- [Roadmap](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Roadmap)
 
-**If you have any questions or issues, you should have a look at the [FAQ](../FAQ).**
+**If you have any questions or issues, you should have a look at the [FAQ](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/FAQ).**
 ## HTML report content
 
 OpenCppCoverage creates code coverage report in HTML format.
@@ -32,7 +32,7 @@ Note that a program database file contains the original source paths. If you mov
 In release build, your code can be optimized aggressively. For example, you can have strange behaviors when debugging a release build. Same kinds of issues occur with code coverage.
 
 ## Useful command line flags
-OpenCppCoverage has several flags. You can find a complete description [here](../Command-line-reference).
+OpenCppCoverage has several flags. You can find a complete description [here](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Command-line-reference).
 
 ### Select files for coverage: --sources
 
@@ -74,5 +74,5 @@ The code coverage will be performed only for modules whose path contains *C:\Dev
 For each module, OpenCppCoverage iterates over all source files and checks if the file is selected or not. When using *--modules*, you avoid this file iteration.
 ### Jenkins: --export_type=cobertura
 
-OpenCppCoverage supports Jenkins. Click [here](../Jenkins) for more information.
+OpenCppCoverage supports Jenkins. Click [here](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Jenkins) for more information.
 
