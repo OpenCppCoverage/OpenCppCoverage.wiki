@@ -1,5 +1,3 @@
-#Jenkins
-
 OpenCppCoverage can easily create code coverage report for Jenkins using [Cobertura plugin](https://wiki.jenkins.io/display/JENKINS/Cobertura+Plugin).
 
 ## Cobertura plugin

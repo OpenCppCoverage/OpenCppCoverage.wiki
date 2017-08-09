@@ -1,4 +1,3 @@
-# FAQ
 - [How to specify argument for my program?](#how-to-specify-argument-for-my-program)
 - [I cannot see my module in the code coverage report.](#i-cannot-see-my-module-in-the-code-coverage-report)
 - [I cannot see my file in the code coverage report.](#i-cannot-see-my-file-in-the-code-coverage-report)
