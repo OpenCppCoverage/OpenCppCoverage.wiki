@@ -144,7 +144,7 @@ Set the kinds of export type. The format is the export type followed by an optio
 
 Supported values for *export_type_value* are:
 - *html*: The coverage is reported as Html files. This is the default value if this flag is not set.
-- *cobertura*: It creates a xml file compatible with Cobertura plugin for Jenkins. See [here](../Jenkins) for more information.
+- *cobertura*: It creates a xml file compatible with Cobertura plugin for Jenkins. See [here](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Jenkins) for more information.
 - *binary*: The coverage report is saved in a binary file. This file can be reloaded with *--input_coverage*.
 
 The *outputPath* is the path where the export will be performed. If it is not specified, a default value will be used:
@@ -168,7 +168,7 @@ Create code coverage for *program_to_run* and also for its children processes. O
 OpenCppCoverage aggregates code coverage by filename.
 
 Consider the following code:
-```
+```c++
 // MyHeader.h
 #pragma once
 inline void Foo(){} // Call from MyLib1.dll
@@ -197,10 +197,10 @@ The previous command computes code coverage only for files foo1, foo2 and foo3.
 
 Note: You do not need to use *--no-prefix* when using git diff command.
 
-***Limitations (Important to understand)***
+** **Limitations (Important to understand)** **
 
 Consider the following code:
-```
+```c++
 void foo(int) {}
 
 foo(      // Line 10
