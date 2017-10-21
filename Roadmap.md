@@ -4,6 +4,18 @@ If you have a feature request, please create a new discussion [here](https://git
 ## Help message when coverage is empty
 Add a message and proposals that help the user when the coverage is empty.
 
+## Fix cobertura export for Visual Studio Team Services 
+See [here](https://opencppcoverage.codeplex.com/discussions/660773).
+
 ## Run code coverage from *Test Explorer* window
 Following [this discussion](https://github.com/OpenCppCoverage/OpenCppCoveragePlugin/pull/2),
 investigate if it is possible to add a code coverage support directly from the *Test Explorer* window without opening additional windows.
+
+## Community feature requests
+This section lists the community feature requests not already done and not planned in the roadmap.
+
+### HTML export not split by module
+Add an option to not gather HTML report by module.
+
+### HTML color customization
+Allow to define the HTML colors used for the covered and uncovered line.
