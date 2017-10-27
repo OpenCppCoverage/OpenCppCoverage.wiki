@@ -22,3 +22,7 @@ Add an option to not gather HTML report by module.
 
 ### HTML color customization
 Allow to define the HTML colors used for the covered and uncovered line.
+
+### Define the location of the source files
+When the HTML report is generated, the source files must be exactly at the same location as when pdb files were built. 
+Add a command line option to configure this location. See [here](https://opencppcoverage.codeplex.com/workitem/37) for more information.
