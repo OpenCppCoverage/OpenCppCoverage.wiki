@@ -7,6 +7,7 @@
 - [Network path special considerations](#network-path-special-considerations)
 - [How do I customize the HTML report?](#how-do-i-customize-the-html-report)
 - ["else" or "}" is not marked as covered](#else-or--is-not-marked-as-covered)
+- [How to run OpenCppCoverage with vstest.console.exe?](#how-to-run-opencppcoverage-with-vstestconsoleexe)
 
 ## How to specify argument for my program?
 
@@ -143,3 +144,16 @@ You can have a similar issue with *“throw”* (see [here](#coverage-and-throw)
 
 To solve this problem, you can use ```--excluded_line_regex "\s*else.*"``` and ```--excluded_line_regex "\s*{.*"``` to exclude respectively *"else"* or *"{"*.
 You can also introduce a special comment like ```// @NOCOVERAGE``` and use ```--excluded_line_regex ".*@NOCOVERAGE.*"```.
+
+## How to run OpenCppCoverage with vstest.console.exe?
+
+You just need to run *vstest.console.exe* with OpenCppCoverage:
+
+```
+OpenCppCoverage --sources YOUR_SOURCE -- "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe" debug/UnitTests.dll
+```
+
+For x64, you need to add **--cover_children** flag:
+```
+OpenCppCoverage --cover_children --sources YOUR_SOURCE -- "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe" /Platform:x64 x64/debug/UnitTests.dll
+```
