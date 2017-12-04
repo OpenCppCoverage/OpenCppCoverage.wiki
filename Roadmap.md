@@ -29,4 +29,6 @@ Allow to define the HTML colors used for the covered and uncovered line.
 
 ### Colors configuration (Visual Studio extension)
 Allow to define the colors used for the covered and uncovered line.
- 
+
+### Dump the code coverage when the program is running ###
+When you have a long running program, it can be useful to have a way to dump the current coverage without waiting the exit of the program. 
