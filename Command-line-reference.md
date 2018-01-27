@@ -94,7 +94,7 @@ These flags can be set as command line argument and in a configuration file. *Se
 
 By default OpenCppCoverage try to perform code coverage for all modules (executable and shared libraries).
 
-The flag *--modules* selects only modules whose path contain arg.
+The flag *--modules* selects only modules whose path contain arg. The value for --module is often the name of your project root folder.
 
 ```OpenCppCoverage.exe --modules C:\Dev\MyProject -- MyProgram.exe```
 
@@ -148,9 +148,9 @@ Supported values for *export_type_value* are:
 - *binary*: The coverage report is saved in a binary file. This file can be reloaded with *--input_coverage*.
 
 The *outputPath* is the path where the export will be performed. If it is not specified, a default value will be used:
-- *for html*: *CoverageReport-YYYY-MM-DD-HHhMMmSSs*, *YYYY-MM-DD-HHhMMmSSs* will be replaced by the current date.
-- *for cobertura*: *ProgramNameCoverage.xml* where *ProgramName* is the name of the executed program or *CoverageOutput*.
-- *for binary*: *ProgramName.cov* where *ProgramName* is the name of the executed program or *CoverageOutput*.
+- *for html*: *CoverageReport-YYYY-MM-DD-HHhMMmSSs*, *YYYY-MM-DD-HHhMMmSSs* will be replaced by the current date. *outputPath* must be a folder. 
+- *for cobertura*: *ProgramNameCoverage.xml* where *ProgramName* is the name of the executed program or *CoverageOutput*. *outputPath* must be a file.
+- *for binary*: *ProgramName.cov* where *ProgramName* is the name of the executed program or *CoverageOutput*. *outputPath* must be a file.
 
 You can export in several formats at the same time by specifying several *--export_type* flags.
 
