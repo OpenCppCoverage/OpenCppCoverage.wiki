@@ -94,7 +94,7 @@ These flags can be set as command line argument and in a configuration file. *Se
 
 By default OpenCppCoverage try to perform code coverage for all modules (executable and shared libraries).
 
-The flag *--modules* selects only modules whose path contain arg. The value for --module is often the name of your project root folder.
+The flag *--modules* selects only modules whose path contain arg. The value for *--modules* is often the name of your project root folder.
 
 ```OpenCppCoverage.exe --modules C:\Dev\MyProject -- MyProgram.exe```
 
