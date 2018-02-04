@@ -7,6 +7,7 @@ More information are also available:
 - [Visual Studio Extension](https://github.com/OpenCppCoverage/OpenCppCoveragePlugin)
 - [Jenkins support](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Jenkins)
 - [Roadmap](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Roadmap)
+- [Building OpenCppCoverage](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Building-OpenCppCoverage)
 
 **If you have any questions or issues, you should have a look at the [FAQ](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/FAQ).**
 ## HTML report content
