@@ -1,7 +1,7 @@
 This page describes how to build OpenCppCoverage from sources.
 
 # Requirements
- - Visual Studio 2017 version 15.5.X ``Desktop developement with C++``
+ - Visual Studio 2017 version 15.5.X ``Desktop development with C++``
  - Visual Studio 2017 modules ``MFC and ATL support (x86 and x64)`` and ``Visual C++ ATL support``
  - Python 2.7 (https://www.python.org/ftp/python/2.7.13/python-2.7.13.msi)
  - Git (``git.exe`` must be in your ``PATH``)
