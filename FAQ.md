@@ -8,6 +8,7 @@
 - [How do I customize the HTML report?](#how-do-i-customize-the-html-report)
 - ["else" or "}" is not marked as covered](#else-or--is-not-marked-as-covered)
 - [How to run OpenCppCoverage with vstest.console.exe?](#how-to-run-opencppcoverage-with-vstestconsoleexe)
+- [Error: "OpenCppCoverage cannot find the name of the module."](#error-opencppcoverage-cannot-find-the-name-of-the-module)
 
 ## How to specify argument for my program?
 
@@ -154,3 +155,9 @@ You just need to run *vstest.console.exe* with OpenCppCoverage:
 For x64, you need to add **--cover_children** flag:
 
 ```OpenCppCoverage --cover_children --sources YOUR_SOURCE -- "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe" /Platform:x64 x64/debug/UnitTests.dll```
+
+## Error: "OpenCppCoverage cannot find the name of the module."
+
+This error happens when [CREATE_PROCESS_DEBUG_INFO::hFile](https://msdn.microsoft.com/en-us/library/windows/desktop/ms679286(v=vs.85).aspx) or [LOAD_DLL_DEBUG_INFO::hFile](https://msdn.microsoft.com/fr-fr/library/windows/desktop/ms680351(v=vs.85).aspx) is null.
+The exact steps to reproduce this issue remains unknown.
+I had once this issue when my antivirus was running and **restarting Windows solved the issue**.
