@@ -242,4 +242,24 @@ This option excludes all lines from source files that match the **whole** regula
 
 The syntax used is the *modified ECMAScript regular expression grammar* and is described [here](http://en.cppreference.com/w/cpp/regex/ecmascript). Both *\n* and *\r\n* are supported as an end of line.
 
-If you want to use Unicode characters, make sure the characters you pass to OpenCppCoverage are encoded in the same way as in your source files. 
+If you want to use Unicode characters, make sure the characters you pass to OpenCppCoverage are encoded in the same way as in your source files.
+
+## --substitute_path < pdbStartPath >?< localPath >
+
+When you build a project on one computer but run the code coverage on another one, the source files location may be different.
+As OpenCppCoverage reads the paths from the PDB files, it needs some additional information.
+
+``--substitute_path <pdbStartPath>?<localPath>`` replaces all paths starting with ``<pdbStartPath>`` by ``<localPath>``.
+
+``<pdbStartPath>``: **Must uses windows separator path ``\``**
+
+Imagine the following case:
+ - Your project was built on a computer A and the source files were located in ``C:\Dev\MyProject``
+ - You want to compute the code coverage from a computer B and the source files are located in ``D:\Dev\MyProject``
+
+In this case adding ``--substitute_path=C:\Dev\MyProject?D:\Dev\MyProject`` or ``--substitute_path=C:\Dev?D:\Dev`` let OpenCppCoverage find the source files.
+
+The easiest way to know the original source files location is to run OpenCppCoverage with ``--export_type=HTML`` and look for a missing file. For example, in the image below, the original source file location is ``C:\Dev\MyProject\MyProject\MyProject.cpp``
+
+[[images/FileNotFound.png| height = 400px]]
+     
