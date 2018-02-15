@@ -2,46 +2,55 @@ You can display a quick reference with *-h* or *--help* as command line argument
 
 ```
 Usage: [options] -- program_to_run optional_arguments:
+
 Command line only:
-  -v [ --verbose ]                 Verbose mode.
-  -q [ --quiet ]                   Quiet mode.
-  -h [ --help ]                    Show help message.
-  --config_file arg                Filename of a configuration file.
+  -v [ --verbose ]                  Verbose mode.
+  -q [ --quiet ]                    Quiet mode.
+  -h [ --help ]                     Show help message.
+  --config_file arg                 Filename of a configuration file.
+
 Command line and configuration file:
-  --modules arg (=*)               The pattern that module's paths should
-                                   match. Can have multiple occurrences.
-  --excluded_modules arg           The pattern that module's paths should NOT
-                                   match. Can have multiple occurrences.
-  --sources arg (=*)               The pattern that source's paths should
-                                   match. Can have multiple occurrences.
-  --excluded_sources arg           The pattern that source's paths should NOT
-                                   match. Can have multiple occurrences.
-  --input_coverage arg             A output path of export_type=binary. This
-                                   coverage data will be merged with the
-                                   current one. Can have multiple occurrences.
-  --export_type arg (=html)        Format: <exportType>:<outputPath>.
-                                   <exportType> can be: binary, cobertura, html
-                                   <outputPath> (optional) output file or
-                                   directory for the export.
-                                   Example: html:MyFolder\MySubFolder
-                                   This flag can have multiple occurrences.
-  --working_dir arg                The program working directory.
-  --cover_children                 Enable code coverage for children processes.
-  --no_aggregate_by_file           Do not aggregate coverage for same file
-                                   path.
-  --unified_diff arg               Format: <unifiedDiffPath>?<rootFolder>
-                                   <unifiedDiffPath> path of the unified diff
-                                   file. Git users can use git diff output.
-                                   <rootFolder> (optional) root folder for
-                                   paths in the diff file.
-                                   See documentation for limitations.
-  --continue_after_cpp_exception   Try to continue after throwing a C++
-                                   exception.  
-  --optimized_build                Enable heuristics to support optimized
-                                   build. See documentation for restrictions.
-  --excluded_line_regex arg        Exclude all lines match the regular
-                                   expression. Regular expression must match
-                                   the whole line.
+  --modules arg (=*)                The pattern that module's paths should
+                                    match. Can have multiple occurrences.
+  --excluded_modules arg            The pattern that module's paths should NOT
+                                    match. Can have multiple occurrences.
+  --sources arg (=*)                The pattern that source's paths should
+                                    match. Can have multiple occurrences.
+  --excluded_sources arg            The pattern that source's paths should NOT
+                                    match. Can have multiple occurrences.
+  --input_coverage arg              A output path of export_type=binary. This
+                                    coverage data will be merged with the
+                                    current one. Can have multiple occurrences.
+  --export_type arg (=html)         Format: <exportType>:<outputPath>.
+                                    <exportType> can be: html, cobertura or
+                                    binary
+                                    <outputPath> (optional) export output path.
+                                    Must be a folder for html and a file for
+                                    cobertura or binary.
+                                    Example: html:MyFolder\MySubFolder
+                                    This flag can have multiple occurrences.
+  --working_dir arg                 The program working directory.
+  --cover_children                  Enable code coverage for children
+                                    processes.
+  --no_aggregate_by_file            Do not aggregate coverage for same file
+                                    path.
+  --unified_diff arg                Format: <unifiedDiffPath>?<rootFolder>
+                                    <unifiedDiffPath> path of the unified diff
+                                    file. Git users can use git diff output.
+                                    <rootFolder> (optional) root folder for
+                                    paths in the diff file.
+                                    See documentation for limitations.
+  --continue_after_cpp_exception    Try to continue after throwing a C++
+                                    exception.
+  --optimized_build                 Enable heuristics to support optimized
+                                    build. See documentation for restrictions.
+  --excluded_line_regex arg         Exclude all lines match the regular
+                                    expression. Regular expression must match
+                                    the whole line.
+  --substitute_pdb_source_path arg  Substitute the starting path defined in the
+                                    pdb by a local path.
+                                    Format: <pdbStartPath>?<localPath>. Can
+                                    have multiple occurrences.
 ```
 
 # Command line only
