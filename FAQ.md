@@ -9,6 +9,7 @@
 - ["else" or "}" is not marked as covered](#else-or--is-not-marked-as-covered)
 - [How to run OpenCppCoverage with vstest.console.exe?](#how-to-run-opencppcoverage-with-vstestconsoleexe)
 - [Error: "OpenCppCoverage cannot find the name of the module."](#error-opencppcoverage-cannot-find-the-name-of-the-module)
+- [More report formats](#more-report-formats)
 
 ## How to specify argument for my program?
 
@@ -161,3 +162,19 @@ For x64, you need to add **--cover_children** flag:
 This error happens when [CREATE_PROCESS_DEBUG_INFO::hFile](https://msdn.microsoft.com/en-us/library/windows/desktop/ms679286(v=vs.85).aspx) or [LOAD_DLL_DEBUG_INFO::hFile](https://msdn.microsoft.com/fr-fr/library/windows/desktop/ms680351(v=vs.85).aspx) is null.
 The exact steps to reproduce this issue remains unknown.
 I had once this issue when my antivirus was running and **restarting Windows solved the issue**.
+
+## More report formats
+OpenCppCoverage provides an HTML report format.
+If you want more report formats, you can create your code coverage as a Cobertura file and then use [ReportGenerator](https://github.com/danielpalme/ReportGenerator).
+
+Create a code coverage in Cobertura format: 
+```
+OpenCppCoverage.exe --sources YOUR_SOURCE_FILTER_PATTERN --export_type cobertura:coverage.xml -- YOUR_PROGRAM.EXE
+```
+
+Create a report in the folder ``CoverageReport``:
+```
+ReportGenerator.exe --reports:coverage.xml -targetdir:CoverageReport
+```
+
+See ReportGenerator documentation for additional options.
