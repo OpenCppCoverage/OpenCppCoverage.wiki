@@ -159,9 +159,11 @@ For x64, you need to add **--cover_children** flag:
 
 ## Error: "OpenCppCoverage cannot find the name of the module."
 
+**Docker is not yet supported. See [here](https://github.com/docker/for-win/issues/2455) for more information.**
+
 This error happens when [CREATE_PROCESS_DEBUG_INFO::hFile](https://msdn.microsoft.com/en-us/library/windows/desktop/ms679286(v=vs.85).aspx) or [LOAD_DLL_DEBUG_INFO::hFile](https://msdn.microsoft.com/fr-fr/library/windows/desktop/ms680351(v=vs.85).aspx) is null.
-The exact steps to reproduce this issue remains unknown.
-I had once this issue when my antivirus was running and **restarting Windows solved the issue**.
+The exact steps to reproduce this issue remain unknown.
+I had twice this issue and **restarting Windows solved the problem**. You can also try to copy your program to a different folder.
 
 ## More report formats
 OpenCppCoverage provides an HTML report format.
