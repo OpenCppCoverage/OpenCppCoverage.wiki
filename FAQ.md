@@ -157,6 +157,18 @@ For x64, you need to add **--cover_children** flag:
 
 ```OpenCppCoverage --cover_children --sources YOUR_SOURCE -- "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe" /Platform:x64 x64/debug/UnitTests.dll```
 
+### Avoid using a static library
+`vstest.console.exe` loads and unloads several times (17 times in my case) the dynamic library containing the unit tests.
+
+Let's consider your unit tests are located in `UnitTests.dll`.
+If you link `MyStaticLibrary.lib` with `UnitTests.dll`, `UnitTests.dll` contains all the code from `MyStaticLibrary.lib`.
+As `vstest.console.exe` loads several times `UnitTests.dll`, OpenCppCoverage instruments all your code several times and it is very slow!
+
+``vstest.console.exe`` loads dynamic library dependencies only once during the last load.
+If you transform `MyStaticLibrary.lib` into a dynamic library, it solves this problem.
+
+**You should avoid using a static library with `vstest.console.exe` and OpenCppCoverage.**
+
 ## Error: "OpenCppCoverage cannot find the name of the module."
 
 **Docker is not yet supported. See [here](https://github.com/docker/for-win/issues/2455) for more information.**
