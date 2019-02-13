@@ -30,8 +30,39 @@ Basically, you just need your executable, the source code and the program databa
 Note that a program database file contains the original source paths. If you move your sources location, you need to regenerate the program database files by rebuilding your solution (like for debugging your code).
 ### Release versus Debug
 
-In release build, your code can be optimized aggressively. For example, you can have strange behaviors when debugging a release build. Same kinds of issues occur with code coverage.
+In release build, your code can be optimized aggressively. You can have strange behaviors when debugging a release build. Same kinds of issues occur with code coverage.
 
+For example, consider the following code:
+
+```cpp
+int bar(int n)
+{
+	int sum = 0;
+	for (int i = 0; i < n; ++i)
+		sum += i;
+	return sum;
+}
+
+int foo(int v)
+{
+	if (v > 0)
+		return bar(v);
+	return v;
+}
+
+int main()
+{
+	return foo(10);
+}
+```
+
+These three functions are translated in release build into
+```
+mov eax,2Dh 
+ret 		// Return 45
+```
+The generated code can be completely different compared to the original source code.  
+**OpenCppCoverage should be used with a debug build**. If you need to use a release build, you may expect some inaccuracies.
 ## Useful command line flags
 OpenCppCoverage has several flags. You can find a complete description [here](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Command-line-reference).
 
