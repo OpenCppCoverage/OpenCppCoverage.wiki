@@ -10,6 +10,48 @@ More information are also available:
 - [Building OpenCppCoverage](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Building-OpenCppCoverage)
 
 **If you have any questions or issues, you should have a look at the [FAQ](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/FAQ).**
+## Your first coverage
+
+The first step is to download the latest version of [OpenCppCoverage](https://github.com/OpenCppCoverage/OpenCppCoverage/releases) and install it.
+
+Let's continue by creating a new C++ console application.
+
+* Open the *New Project* window from Visual Studio menu *File/New/Project...*.
+* Select *Installed/Visual C++/Windows Desktop/Windows Console Application*, name it *ConsoleApplication1* and create the project.
+* Build the project *ConsoleApplication1*
+
+In the root folder containing *ConsoleApplication1.sln*, open a new command line (*cmd.exe* or *Windows PowerShell*) and execute the following command:
+``
+OpenCppCoverage -- .\Debug\ConsoleApplication1.exe
+``
+
+The report is generated in *CoverageReport-YEAR-MONTH-DAY-TIME* folder.
+
+Open *CoverageReport-YEAR-MONTH-DAY-TIME\index.html*. You should see something similar to the screen below.
+[[images/ModuleCoverage.png]]
+
+Then, click on the link ``C:\Dev\ConsoleApplication1\Debug\ConsoleApplication1.exe`` and you should see the coverage by files.
+
+[[images/FileCoverage.png]]
+
+As you can see, there are many files. Even for a simple Hello World application, your program links with several libraries and this why you have several files listed.
+OpenCppCoverage needs a little help to display only what you want.
+This is where the command line option ``--sources`` helps.
+
+``
+OpenCppCoverage --sources ConsoleApplication1 -- .\Debug\ConsoleApplication1.exe
+``
+
+The previous command line computes coverage only for the source files whose path contains "ConsoleApplication1".
+In your case, only *consoleapplication1.cpp* should match.
+
+Note: The last **--** signifys the end of the options. See [here](https://unix.stackexchange.com/questions/11376/what-does-double-dash-mean-also-known-as-bare-double-dash) for more information.
+
+Now, your coverage report should contains only one module (ConsoleApplication1.exe) and one source file (consoleapplication1.cpp).
+The coverage of ``consoleapplication1.cpp`` should look like this:
+
+[[images/SourceCoverage.png]]
+
 ## HTML report content
 
 OpenCppCoverage creates code coverage report in HTML format.
