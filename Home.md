@@ -45,7 +45,7 @@ OpenCppCoverage --sources ConsoleApplication1 -- .\Debug\ConsoleApplication1.exe
 The previous command line computes coverage only for the source files whose path contains "ConsoleApplication1".
 In your case, only *consoleapplication1.cpp* should match.
 
-Note: The last **--** signifys the end of the options. See [here](https://unix.stackexchange.com/questions/11376/what-does-double-dash-mean-also-known-as-bare-double-dash) for more information.
+Note: The last **--** signifies the end of the options. See [here](https://unix.stackexchange.com/questions/11376/what-does-double-dash-mean-also-known-as-bare-double-dash) for more information.
 
 Now, your coverage report should contains only one module (ConsoleApplication1.exe) and one source file (consoleapplication1.cpp).
 The coverage of ``consoleapplication1.cpp`` should look like this:
