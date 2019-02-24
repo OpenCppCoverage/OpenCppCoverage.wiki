@@ -10,6 +10,7 @@
 - [How to run OpenCppCoverage with vstest.console.exe?](#how-to-run-opencppcoverage-with-vstestconsoleexe)
 - [Error: "OpenCppCoverage cannot find the name of the module."](#error-opencppcoverage-cannot-find-the-name-of-the-module)
 - [More report formats](#more-report-formats)
+- [Merging code coverage from different source locations](#Merging-code-coverage-from-different-source-locations)
 
 ## How to specify argument for my program?
 
@@ -192,3 +193,44 @@ ReportGenerator.exe --reports:coverage.xml -targetdir:CoverageReport
 ```
 
 See ReportGenerator documentation for additional options.
+
+## Merging code coverage from different source locations
+
+Imaging you would like to compute code coverage in the following use case:
+ - Your code is located in the folder ``C:\Dev\MyProject`` on computer A.
+ - The **same code** is located in a different folder ``D:\Dev\MyProject`` on another computer B.
+
+Run on computer A:
+```
+OpenCppCoverage --sources=MyProject --export=binary:a.cov -- C:\Dev\MyProject\Debug\MyProject.exe
+``` 
+Run on computer B:
+```
+OpenCppCoverage --sources=MyProject --export=binary:b.cov -- D:\Dev\MyProject\Debug\MyProject.exe
+``` 
+Merge the result:
+```
+OpenCppCoverage --input_coverage=a.cov --input_coverage=b.cov 
+``` 
+
+The code is duplicated as ``C:\Dev\MyProject\MyProject\myProject.cpp`` is not the same as ``D:\Dev\MyProject\MyProject\myProject.cpp``.
+
+To solve this issue, we can use the [subst command](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/subst).
+In this example, we are using ``Z:`` drive letter but it can be any drive letter available on both computers.
+
+On computer A:
+- Run ``subst Z: C:\Dev\MyProject``
+- Open with Visual Studio the solution ``Z:\MyProject.sln`` (not ``C:\Dev\MyProject\MyProject.sln``) and rebuild your code. **This step is mandatory, please see [here](#network-path-special-considerations) for more information**.
+- Run ``OpenCppCoverage --sources=MyProject --export=binary:a.cov -- Z:\Debug\MyProject.exe``
+
+On computer B:
+- Run ``subst Z: D:\Dev\MyProject``
+- Open with Visual Studio the solution ``Z:\MyProject.sln`` (not ``D:\Dev\MyProject\MyProject.sln``) and rebuild your code. **This step is mandatory, please see [here](#network-path-special-considerations) for more information**.
+- Run ``OpenCppCoverage --sources=MyProject --export=binary:b.cov -- Z:\Debug\MyProject.exe``
+
+You can now merge your code coverage without duplicated files:
+```
+OpenCppCoverage --input_coverage=a.cov --input_coverage=b.cov 
+``` 
+
+Please note that executable path is still duplicated but source code is merged.
