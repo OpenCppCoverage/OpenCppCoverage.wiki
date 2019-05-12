@@ -194,6 +194,9 @@ ReportGenerator.exe --reports:coverage.xml -targetdir:CoverageReport
 
 See ReportGenerator documentation for additional options.
 
+**You can also write your own export format**. 
+Explanations are provided [here](https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/Writing-an-export-plugin).
+
 ## Merging code coverage from different source locations
 
 Imaging you would like to compute code coverage in the following use case:
