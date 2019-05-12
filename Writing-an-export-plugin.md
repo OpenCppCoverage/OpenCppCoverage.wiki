@@ -37,7 +37,7 @@ Now, compile your solution. If you have an issue, please check the version of Vi
 
 # Implement IExportPlugin interface
 
-Let's start by creating a new class named **SimpleTextExport** that inherites from **Plugin::IExportPlugin**.
+Let's start by creating a new class named **SimpleTextExport** that inherits from **Plugin::IExportPlugin**.
 
 We need to implement the following four methods:
 
@@ -63,7 +63,7 @@ int GetExportPluginVersion() const
 ```
 This method returns the version of IExportPlugin.
  	
-Additional information about these methods can found in [IExportPlugin.hpp](https://github.com/OpenCppCoverage/OpenCppCoverage/blob/master/Plugin/Exporter/IExportPlugin.hpp).
+Additional information about these methods can be found in [IExportPlugin.hpp](https://github.com/OpenCppCoverage/OpenCppCoverage/blob/master/Plugin/Exporter/IExportPlugin.hpp).
 
 You can find below an example of implementation for **SimpleTextExport**:
 ```c++
