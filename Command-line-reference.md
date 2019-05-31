@@ -74,7 +74,10 @@ If you always use the same flags, it can be convenient to have a configuration f
 
 You can set a configuration file with *--config_file=YourConfigFile*.
 
-The configuration format is *ArgumentName(without --)=Value*. Here is an example named *config.txt*.
+The configuration format is *ArgumentName(without --)=Value*. 
+This is the format of the config file of *Boost.Program_options*. A line starting with ``#`` is ignored.
+
+Here is an example named *config.txt*.
 ```
 sources=MySources
 export_type=html
