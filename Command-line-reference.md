@@ -250,7 +250,7 @@ Behind the scenes, this flag skips the coverage when it detects a switch jump ta
 
 ## --excluded_line_regex
 
-This option excludes all lines from source files that match the **whole** regular expression. For example --excluded_line_regex “.*else.*” excludes all lines containing *else*.
+This option excludes all lines from source files that match the **whole** regular expression. For example ``--excluded_line_regex “.*else.*”`` excludes all lines containing *else*.
 
 The syntax used is the *modified ECMAScript regular expression grammar* and is described [here](http://en.cppreference.com/w/cpp/regex/ecmascript). Both *\n* and *\r\n* are supported as an end of line.
 
