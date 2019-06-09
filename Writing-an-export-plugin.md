@@ -15,7 +15,7 @@ Then, you will need the **Plugin** project from OpenCppCoverage sources code.
 An easy way to integrate it, is to use git submodule feature.
 
 In SimpleText root folder, run:
-``git submodule add https://github.com/OpenCppCoverage/OpenCppCoverage.git``
+``git submodule add https://github.com/OpenCppCoverage/OpenCppCoverage.git`` and then ``git submodule update --init``
 
 **Plugin** project should be located in ``SimpleText/OpenCppCoverage/Plugin`` folder.
 
