@@ -161,7 +161,10 @@ The name of the plugin is the filename of the shared library. **The name is case
 
 # Share the project
 
-You can share your plugin by sending an email to OpenCppCoverage@gmail.com, explaining what is the purpose of the plugin and the url of the GitHub repository. 
+You can share your plugin by sending an email to **OpenCppCoverage at gmail.com** with the following details:
+ * A sentence to explain what the plugin does
+ * A link to a web page (for example on GitHub) containing a step by step explanation on how to compile the plugin. You can also provide x64 and x86 binaries.
+
 
 
 
