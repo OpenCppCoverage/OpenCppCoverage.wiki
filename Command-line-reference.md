@@ -112,6 +112,8 @@ The flag *--modules* selects only modules whose path contain arg. The value for 
 
 In the previous line, only module path containing *C:\Dev\MyProject* will be selected.
 
+**Note: OpenCppCoverage discovers modules based on what was loaded by the program under the code coverage. ``--modules`` only filters what was discovered. If you specify a dll not loaded by your program, it will not be in the coverage report regardless of using this option.** 
+
 Most of the time, you do not need the full path and the next line works too:
 
 ```OpenCppCoverage.exe --modules MyProject -- MyProgram.exe```
