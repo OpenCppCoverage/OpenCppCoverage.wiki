@@ -11,6 +11,7 @@
 - [Error: "OpenCppCoverage cannot find the name of the module."](#error-opencppcoverage-cannot-find-the-name-of-the-module)
 - [More report formats](#more-report-formats)
 - [Merging code coverage from different source locations](#Merging-code-coverage-from-different-source-locations)
+- [Windows service support](#windows-service-support)
 
 ## How to specify argument for my program?
 
@@ -237,3 +238,29 @@ OpenCppCoverage --input_coverage=a.cov --input_coverage=b.cov
 ``` 
 
 Please note that executable path is still duplicated but source code is merged.
+
+## Windows service support
+
+There are two ways to run OpenCppCoverage on a service.
+
+### Isolate service specific code
+
+OpenCppCoverage cannot compute the code coverage for a Windows service directly as a service is run by the system.
+
+From https://msdn.microsoft.com/en-us/en-en/library/d56de412%28v=vs.110%29.aspx
+*"you cannot immediately run a service or step into its code. Instead, you must install and start your service, and then attach a debugger to the service's process"*
+
+OpenCppCoverage cannot be attached to a running process, and even if it would be possible, it would not be convenient.
+Indeed, your service would need to display its process id and wait until you run OpenCppCoverage from the command line.
+
+A workaround is to split your code into three projects:
+- ``ServiceProject``: A service project containing only the code specific to the service. It should be as small as possible.
+- ``LibraryProject``: A library project containing all your code except what is inside ``ServiceProject``.
+- ``ConsoleProject``: A regular console project that call the function of ``LibraryProject``.
+
+Consider the example provided at https://docs.microsoft.com/en-us/windows/desktop/services/service-program-tasks.
+- ``ServiceProject`` contains [_tmain](https://docs.microsoft.com/en-us/windows/desktop/services/writing-a-service-program-s-main-function), [SvcMain](https://docs.microsoft.com/en-us/windows/desktop/services/writing-a-servicemain-function), [ReportSvcStatus](https://docs.microsoft.com/en-us/windows/desktop/services/writing-a-servicemain-function) and [SvcCtrlHandler](https://docs.microsoft.com/en-us/windows/desktop/services/writing-a-control-handler-function). 
+- ``LibraryProject`` contains only [SvcInit](https://docs.microsoft.com/en-us/windows/desktop/services/writing-a-servicemain-function).
+- ``ConsoleProject`` is a console application that call [SvcInit](https://docs.microsoft.com/en-us/windows/desktop/services/writing-a-servicemain-function).
+
+Using ``ConsoleProject``, OpenCppCoverage can report now the code coverage. As a bonus, you can debug your program easily as you do not need to attached manually your debugger!
