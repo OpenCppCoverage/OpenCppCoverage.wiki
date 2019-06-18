@@ -264,3 +264,16 @@ Consider the example provided at https://docs.microsoft.com/en-us/windows/deskto
 - ``ConsoleProject`` is a console application that call [SvcInit](https://docs.microsoft.com/en-us/windows/desktop/services/writing-a-servicemain-function).
 
 Using ``ConsoleProject``, OpenCppCoverage can report now the code coverage. As a bonus, you can debug your program easily as you do not need to attached manually your debugger!
+
+### Using registry
+
+Follow the procedure described on the third bullet point [here](https://docs.microsoft.com/en-us/windows/desktop/services/debugging-a-service).
+Do not forget to check ``Allow Service to Interact with Desktop``.
+
+For ``Debugger`` value enter ``"C:\Program Files\OpenCppCoverage\OpenCppCoverage.exe" --sources MySource --`` where ``MySource`` is your source filter.
+You can enter additional argument if needed.
+
+Unfortunately, the coverage report is generated inside the folder ``C:\Windows\System32\CoverageReport-YYYY-MM-DD-HHhMMmSSs`` and using ``--working_dir`` does not help.
+
+This method was tested successfully on a small service but a user report an [issue](https://github.com/OpenCppCoverage/OpenCppCoverage/issues/75) using this method.
+ 
