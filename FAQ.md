@@ -41,13 +41,12 @@ In ``LastCoverageResults.log`` look for the filename of the missing module:
 
 ## I cannot see my file in the code coverage report.
 
-You can use *--verbose* flag as command line to show why a file is selected or not:
+Run OpenCppCoverage with ``--verbose`` and check ``LastCoverageResults.log`` file generated in the current directory.
 
-```[debug] Filename: C:\Dev\MyProject\main.cpp is skipped because it matches no selected patterns```
-
-The output is also written in file *LastCoverageResults.log*. It contains also information about the location of program data files used.
-
-You can also check that your program database files are up-to-date by adding a breakpoint inside the file and try to debug.
+In ``LastCoverageResults.log`` look for the filename of the missing file: 
+* If you find something like ``[debug] Filename: YOUR_FILE is skipped because it matches no selected patterns`` at least one of the value of ``--sources`` or ``--excluded_sources`` is wrong.
+* If you find something like ``[debug] Filename: YOUR_FILE is selected because it  matches selected pattern``: Please open an [issue](https://github.com/OpenCppCoverage/OpenCppCoverage/issues) and provide coverage report and ``LastCoverageResults.log`` file. 
+* If you do not find your file: Either the file does not belong to any loaded module (See [I cannot see my module in the code coverage report.](#i-cannot-see-my-module-in-the-code-coverage-report)) or your PDB files are out of date.
 
 ## Is Windows XP supported?
 
