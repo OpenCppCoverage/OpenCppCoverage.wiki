@@ -1,4 +1,5 @@
 - [How to specify argument for my program?](#how-to-specify-argument-for-my-program)
+- [Coverage report is empty](#coverage-report-is-empty)
 - [I cannot see my module in the code coverage report.](#i-cannot-see-my-module-in-the-code-coverage-report)
 - [I cannot see my file in the code coverage report.](#i-cannot-see-my-file-in-the-code-coverage-report)
 - [Is Windows XP supported?](#is-windows-xp-supported)
@@ -22,6 +23,12 @@ if you run the following command you will have a parsing error: unrecognised opt
 The parser need a way to know that *--arg1* is a flag of *YourProgram.exe* and not for *OpenCppCoverage.exe*. You need to add *‘--‘* before your executable name in the same way as many Unix command does.
 
 ```OpenCppCoverage.exe --sources C:\Dev\MyProject -- YourProgram.exe --arg1```
+
+## Coverage report is empty
+
+If you have an empty coverage report, the first thing to try is to run OpenCppCoverage **without** ``--modules``, ``--excluded_modules``, ``--sources`` and ``--excluded_sources``:
+* If the coverage become not empty, check the value of ``--modules``, ``--excluded_modules``, ``--sources`` and ``--excluded_sources`` and read carefully the meaning of these flags.
+* If the coverage is still empty, please check [I cannot see my module in the code coverage report](#i-cannot-see-my-module-in-the-code-coverage-report) and [I cannot see my file in the code coverage report](#i-cannot-see-my-file-in-the-code-coverage-report).
 
 ## I cannot see my module in the code coverage report.
 
