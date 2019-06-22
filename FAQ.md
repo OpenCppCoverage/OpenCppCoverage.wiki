@@ -32,15 +32,12 @@ If you have an empty coverage report, the first thing to try is to run OpenCppCo
 
 ## I cannot see my module in the code coverage report.
 
-When running OpenCppCoverage, it starts by displaying information about why a module is selected or not. For example you can have:
+Run OpenCppCoverage with ``--verbose`` and check ``LastCoverageResults.log`` file generated in the current directory.
 
-```[info] Module: C:\Dev\MyProject\YourProgram.exe is selected because it matches selected pattern: MyProject```
-
-Or
-
-```[info] Module: C:\Dev\MyProject\YourProgram.exe is not selected because it matches excluded pattern: MyProject```
-
-If your module is not selected, check the value of *--modules* and *--excluded_modules*.
+In ``LastCoverageResults.log`` look for the filename of the missing module: 
+- If you find something like ``[debug] Module: YOUR_MODULE.dll is skipped because it matches no selected patterns`` at least one of the value of ``--modules`` or ``--excluded_modules`` is wrong.
+- If you find something like ``[info] Module: YOUR_MODULE.dll is selected because it matches selected pattern``: Check the line ``[debug] Try to load pdb from YOUR_MODULE.pdb: XXXX``. If XXXX is ``Failed`` PDB files are out of date or missing. If XXXX is ``Success``, then your module was recognized correctly but no files are found for this module. See [I cannot see my file in the code coverage report](#i-cannot-see-my-file-in-the-code-coverage-report). 
+- If you do not find your module: OpenCppCoverage discovers modules by inspecting which dynamic loaded libraries (dll) are loaded by your program. Make sure your module is loaded by your program. You can force it with [LoadLibrary](https://docs.microsoft.com/en-us/windows/desktop/api/libloaderapi/nf-libloaderapi-loadlibrarya). 
 
 ## I cannot see my file in the code coverage report.
 
