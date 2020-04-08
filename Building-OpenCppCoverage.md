@@ -8,18 +8,10 @@ This page describes how to build OpenCppCoverage from sources.
 # Get sources
 Simply run the command: ``git clone https://github.com/OpenCppCoverage/OpenCppCoverage.git``.
 
-# Build third party libraries 
-To build third party libraries, OpenCppCoverage uses [Vcpkg](https://github.com/Microsoft/vcpkg).
+# Install third party libraries 
 
-Run ``BuildThirdPartyDependencies.bat`` located in the root folder to build the third party libraries.
-**Warning: It takes several hours**.
-
-``BuildThirdPartyDependencies.bat`` does the following things:
- - Checkout the sources of Vcpkg
- - Build vcpkg.exe
- - Compile all libraries
- - Create the nuget package ``ThirdParty``
- - Install the nuget package ``ThirdParty``
+Run the following command at the root of the repository:
+``powershell.exe -executionpolicy bypass -File InstallThirdPartyLibraries.ps1``.
 
 # Compilation
 Open ``CppCoverage.sln`` and build the project ``OpenCppCoverage``.
