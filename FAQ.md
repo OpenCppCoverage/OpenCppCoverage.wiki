@@ -13,6 +13,7 @@
 - [More report formats](#more-report-formats)
 - [Merging code coverage from different source locations](#Merging-code-coverage-from-different-source-locations)
 - [Windows service support](#windows-service-support)
+- [Your application has thrown an unhandled exception. Code: 3221225477: EXCEPTION_ACCESS_VIOLATION](#your-application-has-thrown-an-unhandled-exception-code-3221225477-exception_access_violation)
 
 ## How to specify argument for my program?
 
@@ -279,4 +280,24 @@ You can enter additional argument if needed.
 Unfortunately, the coverage report is generated inside the folder ``C:\Windows\System32\CoverageReport-YYYY-MM-DD-HHhMMmSSs`` and using ``--working_dir`` does not help.
 
 This method was tested successfully on a small service but a user report an [issue](https://github.com/OpenCppCoverage/OpenCppCoverage/issues/75) using this method.
- 
+
+## Your application has thrown an unhandled exception. Code: 3221225477: EXCEPTION_ACCESS_VIOLATION
+
+If the application run by OpenCppCoverage raises an access violation exception, OpenCppCoverage displays `Your application has thrown an unhandled exception. Code: 3221225477: EXCEPTION_ACCESS_VIOLATION`. 
+You should try running your application under a debugger without OpenCppCoverage.
+
+If you can reproduce the problem only when running your program with OpenCppCoverage, creating a minidump file should help:
+- Copy [MiniDump.cpp](https://github.com/OpenCppCoverage/OpenCppCoverage/blob/master/Tools/MiniDump.cpp) to your project
+- In `MiniDump.cpp` replace `#include "MiniDump.hpp"` by `#include <Windows.h>`.
+- Call `Tools::CreateMiniDumpOnUnHandledException();` in your `main` function. The code should be similar to:
+```c++
+#pragma comment (lib, "dbghelp.lib")
+namespace Tools { void CreateMiniDumpOnUnHandledException(); }
+
+int main(int argc, char** argv)
+{
+	Tools::CreateMiniDumpOnUnHandledException();
+        // ...
+```
+- Run your application. `Tools::CreateMiniDumpOnUnHandledException()` creates the file `OpenCppCoverage.dmp` when an access violation occurs.
+- [Open the dump with Visual Studio 2019](https://github.com/MicrosoftDocs/visualstudio-docs/blob/master/docs/debugger/using-dump-files.md#-open-a-dump-file).
