@@ -150,7 +150,7 @@ In the previous example, the line containing *"else"* will never be executed and
 This is because Visual Studio generates an instruction for *"else"*. Indeed, generated code are not the same with and without *"else"*.
 You can have a similar issue with *“throw”* (see [here](#coverage-and-throw) for more detail) and for a closing parenthesis (see [here](#network-path-special-considerations) for more detail).
 
-To solve this problem, you can use ```--excluded_line_regex "\s*else.*"``` and ```--excluded_line_regex "\s*{.*"``` to exclude respectively *"else"* or *"{"*.
+To solve this problem, you can use ```--excluded_line_regex "\s*else.*"``` and ```--excluded_line_regex "\s*\}.*"``` to exclude respectively `else` or `}`.
 You can also introduce a special comment like ```// @NOCOVERAGE``` and use ```--excluded_line_regex ".*@NOCOVERAGE.*"```.
 
 ## How to run OpenCppCoverage with vstest.console.exe?
