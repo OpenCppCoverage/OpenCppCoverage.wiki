@@ -80,19 +80,36 @@ MyClass::MyClass(const MyClass&) = default;
 
 ## Coverage and throw
 
-Consider the following output of OpenCppCoverage:
+Consider the following output of OpenCppCoverage where line 6 is marked as uncovered.
 
 [[images/throw.png]]
 
-Each line is executed, but line 14 is marked as uncovered.
+The assembly code looks like:
+```asm
+     5: 	throw std::runtime_error("error");
+00D43918  push        offset string "error" (0DE0E88h)  
+00D4391D  lea         ecx,[ebp-0D0h]  
+00D43923  call        std::runtime_error::runtime_error (0D3E0B8h)  
+00D43928  push        offset __CT??_R0?AVruntime_error@std@@@8??0runtime_error@std@@QAE@ABV01@@Z12 (0E04034h)  
+00D4392D  lea         eax,[ebp-0D0h]  
+00D43933  push        eax  
+00D43934  call        __CxxThrowException@8 (0D401E7h)  
+     6: }
+00D43939  pop         edi  
+00D4393A  pop         esi  
+00D4393B  pop         ebx  
+00D4393C  add         esp,0D4h  
+00D43942  cmp         ebp,esp  
+00D43944  call        __RTC_CheckEsp (0D3EFB8h)  
+00D43949  mov         esp,ebp  
+00D4394B  pop         ebp  
+00D4394C  ret  
+```
 
-As foo has a destructor, the compiler adds a call to the destructor at the end of the scope. Of course, it will never be called because of the exception.
+The code line 6 is not executed as the exception is thrown line 5.
 
-If you have an object with a destructor in the same scope as a throw, you will have this issue. You also have this case, if you declare a local variable of type *std::exception* before throwing.
+See ["else" or "}" is not marked as covered](#else-or--is-not-marked-as-covered) for a workaround.
 
-You can see [here](#else-or--is-not-marked-as-covered) or add a new scope around your variable like in the following code:
-
-[[images/throwWithScope.png]]
 
 ## Network path special considerations
 
