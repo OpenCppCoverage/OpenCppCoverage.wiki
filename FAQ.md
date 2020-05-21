@@ -301,9 +301,9 @@ This method was tested successfully on a small service but a user report an [iss
 ## Your application has thrown an unhandled exception. Code: 3221225477: EXCEPTION_ACCESS_VIOLATION
 
 If the application run by OpenCppCoverage raises an access violation exception, OpenCppCoverage displays `Your application has thrown an unhandled exception. Code: 3221225477: EXCEPTION_ACCESS_VIOLATION`. 
-You should try running your application under a debugger without OpenCppCoverage.
+If the application was built with optimization enabled, make sure using `--optimized_build`.
 
-If you can reproduce the problem only when running your program with OpenCppCoverage, creating a minidump file should help:
+You should try running your application under a debugger without OpenCppCoverage. If you can reproduce the problem only when running your program with OpenCppCoverage, creating a minidump file should help:
 - Copy [MiniDump.cpp](https://github.com/OpenCppCoverage/OpenCppCoverage/blob/master/Tools/MiniDump.cpp) to your project
 - In `MiniDump.cpp` replace `#include "MiniDump.hpp"` by `#include <Windows.h>`.
 - Call `Tools::CreateMiniDumpOnUnHandledException();` in your `main` function. The code should be similar to:
